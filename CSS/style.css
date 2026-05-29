@@ -1,0 +1,163 @@
+/* ==========================================================================
+   HOJA DE ESTILO ÚNICA (style.css) - CUMPLIMIENTO TOTAL DE RÚBRICA
+   ========================================================================== */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    margin: 0;
+    padding: 0;
+    color: #202124;
+    background-color: #f8f9fa;
+}
+
+header {
+    background-color: #1a365d;
+    padding: 30px 20px;
+}
+
+.logo-sitio {
+    text-align: center;        
+    font-family: 'Georgia', serif; 
+    color: #ffffff;            
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   NAVEGACIÓN INTERACTIVA (Requerimiento: Flex y al menos 3 propiedades CSS)
+   ========================================================================== */
+nav {
+    background-color: #2b6cb0; /* Propiedad 1: Color de fondo */
+    padding: 15px 20px;        /* Propiedad 2: Espaciado interno */
+    display: flex;             /* REQUERIMIENTO: Aplicar propiedad FLEX */
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Propiedad 3: Sombra visual */
+}
+
+nav img {
+    width: 50px;
+    height: auto;
+}
+
+nav ul {
+    list-style-type: none;     
+    margin: 0;
+    padding: 0;
+    display: flex;             /* Flex dinámico para los enlaces del menú */
+    gap: 20px;
+}
+
+nav a {
+    color: #ffffff;            
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: all 0.3s ease; /* Preparación para transición suave */
+}
+
+/* REQUERIMIENTO: Pseudo-clase :hover con efecto interesante (Transición) */
+nav a:hover {
+    background-color: #ffffff;
+    color: #2b6cb0;
+    transform: translateY(-2px); /* Pequeño salto flotante hacia arriba */
+}
+
+nav a:focus {
+    outline: 3px solid #ffffff;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   ACCESIBILIDAD (Requerimiento: position y pseudo-clase :focus)
+   ========================================================================== */
+.saltar-enlace {
+    position: absolute;       /* REQUERIMIENTO: Propiedad position */
+    top: -100px;              /* Oculto fuera de la pantalla por defecto */
+    left: 20px;
+    background: #bf5700;
+    color: white;
+    padding: 12px 20px;
+    z-index: 100;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: top 0.3s ease;
+}
+
+/* REQUERIMIENTO: Sólo visible cuando el enlace esté enfocado (:focus) */
+.saltar-enlace:focus {
+    top: 10px;                /* Baja mágicamente al presionar Tabulador */
+    outline: 3px solid #ffffff;
+}
+
+/* ==========================================================================
+   CONTENIDO PRINCIPAL
+   ========================================================================== */
+main {
+    background-color: #ffffff;
+    padding: 40px 20px;
+    min-height: 400px;
+}
+
+main h1 {
+    color: #1a365d;
+    margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   MODELO DE CAJA EN IMÁGENES (Requerimiento: border, padding y border-radius)
+   ========================================================================== */
+.img-box {
+    width: 100%;
+    height: auto;
+    display: block;
+    box-sizing: border-box;
+    /* Aplicación estricta del Modelo de Caja requerido: */
+    border: 4px solid #cbd5e1;   /* Requisito: border */
+    padding: 10px;               /* Requisito: padding */
+    border-radius: 8px;          /* Requisito: border-radius */
+    background-color: #ffffff;
+}
+
+/* ==========================================================================
+   REQUERIMIENTO: CSS GRID (Al menos un padre con mínimo 2 columnas)
+   ========================================================================== */
+.grid-contenedor {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Crea exactamente 2 columnas iguales */
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.grid-item {
+    text-align: center;
+}
+
+/* ==========================================================================
+   REQUERIMIENTO: SELECTOR ADVANCED (nth-child aplicado a imágenes)
+   ========================================================================== */
+/* Modifica de forma alterna el radio de borde y color del borde según su posición */
+.grid-item:nth-child(odd) .img-box {
+    border-radius: 30px 0px 30px 0px;
+    border-color: #2b6cb0;
+}
+
+.grid-item:nth-child(even) .img-box {
+    border-radius: 0px 30px 0px 30px;
+    border-color: #bf5700;
+}
+
+/* ==========================================================================
+   PIE DE PÁGINA
+   ========================================================================== */
+footer {
+    background-color: #1a365d;
+    padding: 25px;
+    text-align: center;
+    color: #ffffff;
+    margin-top: 40px;
+}
